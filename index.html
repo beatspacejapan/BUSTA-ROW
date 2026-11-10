@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="BUSTA-ROW Official">
+<meta property="og:description" content="DJ / PRODUCER — ALL GENRE ・ WORLD 18 COUNTRIES">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://busta-row.com/">
+<meta property="og:image" content="https://busta-row.com/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<title>BUSTA-ROW Official</title>
+<meta name="description" content="BUSTA-ROW — DJ / Producer. All genre, world 18 countries.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('js');</script>
+<style>
+html,body{margin:0}
+[hidden]{display:none!important}
+/* Layout: the 2025 press kit as a live site — the same five black pages (cover, biography, live, career, contact & rider),
+   each with logo top-left, spaced section title top-right and running footer. Motion is layered on top: logo reveal with a light sweep,
+   scroll-in reveals, a timeline line that draws with scroll. Single dark theme, as in the kit. */
+:root{
+  --bg:#000000;
+  --cover-hi:#101821;
+  --cover-lo:#050608;
+  --white:#f1f4f8;
+  --text:#c9cfd6;
+  --label:#8fc0ee;
+  --title:#86a6c6;
+  --role:#c2d2e2;
+  --sub:#7c8b9b;
+  --foot:#56636f;
+  --rule:#688cad;
+  --line:#1e2730;
+  --font:"Helvetica Neue",Helvetica,Arial,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+  --nav:54px;
+  --ease:cubic-bezier(.16,.8,.24,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--label);outline-offset:3px}
+strong{color:var(--white);font-weight:700}
+
+/* ---------- fixed menu ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:#000}
+.nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;height:var(--nav);display:flex;align-items:center;justify-content:flex-end;gap:clamp(14px,2.4vw,34px);
+  padding-left:max(16px,env(safe-area-inset-left,0px),5.84vw);padding-right:max(16px,env(safe-area-inset-right,0px),5.84vw);
+  border-bottom:1px solid transparent;transition:background .4s,border-color .4s}
+.nav.solid{background:rgba(0,0,0,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:#10161c}
+.nav-links{display:flex;gap:clamp(14px,2.4vw,34px);min-width:0;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav a{position:relative;font-size:clamp(10.5px,.82vw,12px);letter-spacing:.3em;color:var(--sub);text-transform:uppercase;white-space:nowrap;padding:8px 0;transition:color .25s}
+.nav a::after{content:"";position:absolute;left:0;right:.3em;bottom:2px;height:1px;background:var(--label);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav a:hover,.nav a.on{color:var(--label)}
+.nav a:hover::after,.nav a.on::after{transform:scaleX(1)}
+.lang{display:flex;align-items:center;gap:9px;padding-left:clamp(12px,2vw,26px);border-left:1px solid #26313c;flex:none}
+.lang button{all:unset;cursor:pointer;font-size:clamp(10.5px,.82vw,12px);letter-spacing:.22em;color:var(--foot);transition:color .25s}
+.lang button[aria-pressed="true"]{color:var(--label);font-weight:700}
+.lang button:focus-visible{outline:2px solid var(--label);outline-offset:3px}
+.lang i{width:1px;height:11px;background:#26313c}
+.progress{position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--label);transform:scaleX(0);transform-origin:left}
+
+/* ---------- slide frame ---------- */
+.slide{
+  position:relative;display:flex;flex-direction:column;
+  max-width:1456px;margin:0 auto;
+  min-height:min(56.25vw,819px);
+  padding-block:calc(var(--nav) + clamp(14px,1.6vw,24px)) clamp(24px,2.9vw,42px);
+  padding-left:max(16px,env(safe-area-inset-left,0px),5.84vw);
+  padding-right:max(16px,env(safe-area-inset-right,0px),5.84vw);
+}
+@media (min-width:1456px){.slide{padding-left:85px;padding-right:85px}}
+.slide + .slide{border-top:1px solid #0d1116}
+.s-head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.s-head img{width:clamp(110px,11.7vw,170px)}
+.s-title{font-weight:700;font-size:clamp(12px,1.17vw,17px);letter-spacing:.32em;color:var(--title);text-transform:uppercase;margin:0}
+.s-body{flex:1;padding-block:clamp(36px,5.5vw,80px) clamp(28px,3vw,44px)}
+.s-foot{display:flex;justify-content:space-between;gap:16px;font-size:clamp(11px,1.03vw,15px);letter-spacing:.3em;color:var(--foot);text-transform:uppercase}
+.s-foot span:last-child{letter-spacing:.5em;font-variant-numeric:tabular-nums}
+.label{font-size:clamp(11px,1.03vw,15px);letter-spacing:.3em;color:var(--label);text-transform:uppercase;font-weight:400}
+
+/* ---------- 01 cover ---------- */
+.cover{max-width:none;min-height:clamp(460px,56.25vw,100svh);align-items:center;justify-content:center;text-align:center;overflow:hidden;
+  background:var(--bg)}
+#bokeh{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cover-inner{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;padding-top:clamp(20px,5vw,80px);will-change:transform,opacity}
+.logo-wrap{position:relative;width:min(55.6vw,810px);min-width:min(300px,100%)}
+.logo-wrap img{width:100%}
+.logo-wrap::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(100deg,transparent 43%,rgba(255,255,255,.9) 50%,transparent 57%) no-repeat;background-size:300% 100%;background-position:150% 0;
+  -webkit-mask:url(logo.png) center/100% 100% no-repeat;mask:url(logo.png) center/100% 100% no-repeat;opacity:0}
+.cover-role{margin-top:clamp(22px,3.2vw,46px);font-size:clamp(14px,1.55vw,22px);letter-spacing:.45em;padding-left:.45em;color:var(--role)}
+.cover-role span{display:inline-block;white-space:pre}
+.cover-rule{width:clamp(44px,4.8vw,70px);height:2px;background:var(--rule);margin:clamp(16px,1.9vw,28px) 0}
+.cover-tag{font-size:clamp(11px,1.24vw,18px);letter-spacing:.35em;padding-left:.35em;color:var(--sub);text-transform:uppercase}
+.cover-kit{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:clamp(28px,5vw,72px);font-size:clamp(11px,1.1vw,16px);letter-spacing:.35em;padding-left:.35em;color:var(--foot)}
+.cover-kit i{display:block;width:1px;height:clamp(28px,3.4vw,48px);background:linear-gradient(var(--rule),transparent);transform-origin:top}
+
+/* opening sequence (runs once on load) */
+.js .logo-wrap img{animation:logoIn 1.6s var(--ease) both}
+.js .logo-wrap::after{opacity:1;animation:shine 7s 1.5s ease-in-out infinite}
+.js .cover-role span{animation:letterIn .7s var(--ease) both;animation-delay:calc(.9s + var(--i)*45ms)}
+.js .cover-rule{animation:ruleIn .9s 1.5s var(--ease) both}
+.js .cover-tag{animation:fadeUp .9s 1.75s var(--ease) both}
+.js .cover-kit{animation:fadeUp .9s 2.1s var(--ease) both}
+.js .cover-kit i{animation:drip 2.4s 3s ease-in-out infinite}
+.js .nav{animation:fadeDown .9s 1.9s var(--ease) both}
+@keyframes logoIn{from{opacity:0;filter:blur(14px);transform:scale(1.06)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes shine{0%{background-position:150% 0}24%,100%{background-position:-50% 0}}
+@keyframes letterIn{from{opacity:0;transform:translateY(.6em)}to{opacity:1;transform:none}}
+@keyframes ruleIn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@keyframes drip{0%{transform:scaleY(0);opacity:1}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+
+/* ---------- scroll reveals ---------- */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease) var(--d,0ms),transform .9s var(--ease) var(--d,0ms)}
+.js .rv.in{opacity:1;transform:none}
+.js .s-title.rv{transform:none;letter-spacing:.7em;transition:opacity 1.1s var(--ease),letter-spacing 1.3s var(--ease)}
+.js .s-title.rv.in{letter-spacing:.32em}
+.js .ph.rv{opacity:1;transform:none}
+.js .ph.rv img{clip-path:inset(0 0 100% 0);transform:scale(1.14);transition:clip-path 1.2s var(--ease) var(--d,0ms),transform 1.8s var(--ease) var(--d,0ms)}
+.js .ph.rv.in img{clip-path:inset(0 0 0 0);transform:scale(1)}
+.js .grow.rv{opacity:1;transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--ease)}
+.js .grow.rv.in{transform:scaleX(1)}
+
+/* ---------- 02 biography ---------- */
+.bio{display:grid;grid-template-columns:minmax(0,455fr) minmax(0,768fr);gap:clamp(24px,4.4vw,64px);align-items:stretch}
+.bio-photo{position:relative;margin:0;border-radius:4px;overflow:hidden;min-height:320px}
+.bio-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.bio-name{margin:-.15em 0 0;font-weight:700;font-size:clamp(40px,4.3vw,62px);line-height:1.05;color:var(--white);letter-spacing:.005em}
+.bio-role{margin:clamp(10px,1vw,16px) 0 clamp(18px,1.9vw,28px)}
+.bio-text p{margin:0 0 1em;font-size:clamp(14px,1.03vw,15px);line-height:1.55;text-align:justify;color:var(--text)}
+.bio-text p:last-child{margin-bottom:0}
+html[lang="ja"] .bio-text p{line-height:1.85;text-justify:inter-character}
+
+/* ---------- 03 live ---------- */
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,.82vw,12px)}
+.photos .ph{overflow:hidden;border-radius:4px}
+.photos img{width:100%;aspect-ratio:421/227;object-fit:cover}
+.photos .ph.in:hover img{transform:scale(1.06);transition:transform 1.2s var(--ease)}
+.live-block{padding-block:clamp(18px,2.2vw,32px)}
+.live-block .label{margin-bottom:clamp(10px,1.2vw,18px)}
+.fests{font-weight:700;font-size:clamp(14px,1.24vw,18px);color:var(--white);line-height:1.7}
+.fests>span,.heads>span{display:inline-block}
+.fests .dot{color:var(--white);margin:0 .3em}
+.live-rule{height:1px;background:var(--line);margin:0}
+.heads{font-weight:700;font-size:clamp(13px,1.17vw,17px);color:#d6dbe1;line-height:1.95;letter-spacing:.01em}
+.heads .dot{margin:0 .1em;color:#9aa4ae}
+.heads .n{transition:color .25s}
+.heads .n:hover{color:var(--label)}
+
+/* ---------- 04 career ---------- */
+.career{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.tl-wrap{position:relative;padding-right:clamp(24px,4.4vw,64px);border-right:1px solid var(--line);--yc:clamp(70px,7.5vw,110px)}
+.tl-prog{display:none}
+.tl-prog{background:var(--label);transform:scaleY(var(--p,1));transform-origin:top;box-shadow:0 0 8px rgba(143,192,238,.55)}
+.js .tl-prog{--p:0}
+.timeline{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(10px,1vw,15px)}
+.timeline li{display:grid;grid-template-columns:var(--yc) minmax(0,1fr);align-items:start}
+.tl-y{font-weight:700;font-size:clamp(14px,1.24vw,18px);color:var(--label);font-variant-numeric:tabular-nums;padding-top:.05em}
+.tl-t{border-left:1px solid var(--line);padding-left:clamp(14px,1.7vw,24px);font-size:clamp(13px,1.03vw,15px);line-height:1.5;color:var(--text)}
+.acts{padding-left:clamp(24px,3.6vw,52px);display:flex;flex-direction:column;gap:clamp(14px,1.5vw,22px)}
+.act .label{margin-bottom:clamp(6px,.6vw,9px)}
+.act p{margin:0;font-size:clamp(14px,1.17vw,17px);line-height:1.6;color:var(--text)}
+
+/* ---------- 05 contact & rider ---------- */
+.contact .s-body{padding-top:clamp(36px,6.5vw,96px);padding-bottom:clamp(48px,6vw,80px)}
+.rider{display:flex;gap:clamp(16px,2vw,28px) clamp(40px,7.4vw,108px);flex-wrap:wrap;margin:clamp(10px,1.2vw,18px) 0 clamp(28px,3.4vw,50px)}
+.sublabel{font-size:clamp(10px,.9vw,13px);letter-spacing:.3em;color:#7d8790;text-transform:uppercase;margin-bottom:clamp(6px,.6vw,9px)}
+.rider-v{font-weight:700;font-size:clamp(18px,1.6vw,23px);color:var(--white)}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4.3vw,62px);row-gap:clamp(14px,1.3vw,19px)}
+.links a{display:block;min-width:0}
+.links .label{display:block;margin-bottom:2px}
+.links .v{display:inline;font-size:clamp(14px,1.3vw,19px);color:var(--white);overflow-wrap:anywhere;transition:color .25s;
+  background:linear-gradient(var(--label),var(--label)) no-repeat 0 100%/0 1px;transition:background-size .45s var(--ease),color .25s;padding-bottom:2px}
+.links a:hover .v{color:var(--label);background-size:100% 1px}
+.booking-row{position:relative;margin-top:clamp(28px,3.6vw,52px);padding-top:clamp(22px,2.6vw,38px)}
+.booking-row .hr{position:absolute;left:0;right:0;top:0;height:1px;background:#1a1f25}
+.booking-row .label{display:block;margin-bottom:clamp(8px,.8vw,12px)}
+.booking-v{display:inline-flex;align-items:center;gap:.4em;font-weight:700;font-size:clamp(18px,1.6vw,23px);color:var(--white);transition:color .25s}
+.booking-v .arr{display:inline-block;transition:transform .35s var(--ease)}
+.booking-v:hover{color:var(--label)}
+.booking-v:hover .arr{transform:translateX(6px)}
+.ghost{position:absolute;right:clamp(0px,5.4vw,78px);top:-20px;width:clamp(140px,15vw,220px);opacity:.22;pointer-events:none}
+
+[data-i18n]{transition:opacity .18s}
+.swapping [data-i18n]{opacity:0}
+
+/* ---------- narrow screens: same pages, stacked ---------- */
+@media (max-width:860px){
+  .slide{min-height:0}
+  .bio{grid-template-columns:1fr}
+  .bio-photo{aspect-ratio:4/5;max-height:520px}
+  .bio-text p{text-align:left}
+  .photos{grid-template-columns:1fr}
+  .career{grid-template-columns:1fr;gap:40px}
+  .tl-wrap{padding-right:0;border-right:0}
+  .acts{padding-left:0;padding-top:32px;border-top:1px solid var(--line)}
+  .links{grid-template-columns:1fr}
+  .ghost{display:none}
+  .nav{justify-content:space-between}
+}
+@media (max-width:480px){
+  .nav a{letter-spacing:.18em}
+  .links .v{font-size:12.5px}
+  .lang button{letter-spacing:.14em}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <div class="nav-links" id="nav-links">
+    <a href="#bio">Biography</a>
+    <a href="#live">Live</a>
+    <a href="#career">Career</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" id="btn-en" data-lang="en" aria-pressed="true">EN</button><i></i><button type="button" id="btn-ja" data-lang="ja" aria-pressed="false">JP</button>
+  </div>
+  <div class="progress" id="progress"></div>
+</nav>
+
+<!-- 01 COVER -->
+<section class="slide cover" id="top" aria-label="BUSTA-ROW">
+  <div class="cover-inner" id="cover-inner">
+    <h1 class="logo-wrap" style="margin:0"><img src="logo.png" alt="BUSTA-ROW"></h1>
+    <div class="cover-role" id="cover-role">DJ / PRODUCER</div>
+    <div class="cover-rule"></div>
+    <div class="cover-tag">ALL GENRE ・ WORLD 18 COUNTRIES</div>
+  </div>
+</section>
+
+<!-- 02 BIOGRAPHY -->
+<section class="slide" id="bio">
+  <div class="s-head"><img class="rv" src="logo.png" alt="BUSTA-ROW"><h2 class="s-title rv">Biography</h2></div>
+  <div class="s-body">
+    <div class="bio">
+      <figure class="bio-photo ph rv"><img src="portrait.jpg" alt="BUSTA-ROW portrait" loading="lazy"></figure>
+      <div>
+        <div class="bio-name rv">BUSTA-ROW</div>
+        <div class="label bio-role rv" style="--d:120ms" data-i18n="role">DJ / PRODUCER</div>
+        <div class="bio-text" data-i18n="bio" data-stagger="110"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 LIVE -->
+<section class="slide" id="live">
+  <div class="s-head"><img class="rv" src="logo.png" alt="BUSTA-ROW"><h2 class="s-title rv">Live</h2></div>
+  <div class="s-body">
+    <div class="photos">
+      <div class="ph rv"><img src="live1.jpg" alt="BUSTA-ROW at the decks in front of a packed club" loading="lazy"></div>
+      <div class="ph rv" style="--d:140ms"><img src="live2.jpg" alt="Crowd under magenta and blue stage lights" loading="lazy"></div>
+      <div class="ph rv" style="--d:280ms"><img src="live3.jpg" alt="BUSTA-ROW raising a hand to the crowd under red lights" loading="lazy"></div>
+    </div>
+    <div class="live-block">
+      <div class="label rv">Main stages &amp; festivals</div>
+      <div class="fests" data-i18n="fests" data-stagger="60"></div>
+    </div>
+    <div class="live-rule grow rv"></div>
+    <div class="live-block">
+      <div class="label rv">Shared stage with ・ Zouk Tokyo 2025–26</div>
+      <div class="heads" id="heads" data-stagger="28"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 CAREER -->
+<section class="slide" id="career">
+  <div class="s-head"><img class="rv" src="logo.png" alt="BUSTA-ROW"><h2 class="s-title rv">Career</h2></div>
+  <div class="s-body">
+    <div class="career">
+      <div class="tl-wrap" id="tl-wrap">
+        <ol class="timeline" data-i18n="timeline" data-stagger="70"></ol>
+      </div>
+      <div class="acts" data-i18n="acts" data-stagger="110"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 CONTACT & RIDER -->
+<section class="slide contact" id="contact">
+  <div class="s-head"><img class="rv" src="logo.png" alt="BUSTA-ROW"><h2 class="s-title rv">Contact &amp; Rider</h2></div>
+  <div class="s-body">
+    <div class="label rv">Technical rider</div>
+    <div class="rider" data-stagger="120">
+      <div><div class="sublabel">Player</div><div class="rider-v">Pioneer CDJ-3000 × 4</div></div>
+      <div><div class="sublabel">Mixer</div><div class="rider-v">Pioneer DJM-A9</div></div>
+    </div>
+    <div class="links" data-stagger="60">
+      <a href="https://open.spotify.com/artist/26Wc1Eda8k2N9jnLpvKieV" target="_blank" rel="noopener"><span class="label">Spotify</span><span class="v">open.spotify.com/artist/26Wc1Eda8k2N9jnLpvKieV</span></a>
+      <a href="https://instagram.com/bustarow" target="_blank" rel="noopener"><span class="label">Instagram</span><span class="v">instagram.com/bustarow</span></a>
+      <a href="https://youtube.com/channel/UC67x9XtiHX0V1o-bHG57DHg" target="_blank" rel="noopener"><span class="label">YouTube</span><span class="v">youtube.com/channel/UC67x9XtiHX0V1o-bHG57DHg</span></a>
+      <a href="https://soundcloud.com/bustarow" target="_blank" rel="noopener"><span class="label">SoundCloud</span><span class="v">soundcloud.com/bustarow</span></a>
+      <a href="https://x.com/bustarow" target="_blank" rel="noopener"><span class="label">X (Twitter)</span><span class="v">x.com/bustarow</span></a>
+      <a href="https://mixcloud.com/djbusta-row" target="_blank" rel="noopener"><span class="label">Mixcloud</span><span class="v">mixcloud.com/djbusta-row</span></a>
+      <a href="https://facebook.com/bustarow" target="_blank" rel="noopener"><span class="label">Facebook</span><span class="v">facebook.com/bustarow</span></a>
+      <a href="https://beat-space.com" target="_blank" rel="noopener"><span class="label">Beat Space</span><span class="v">beat-space.com</span></a>
+    </div>
+    <div class="booking-row">
+      <div class="hr grow rv"></div>
+      <span class="label rv">Booking &amp; inquiries</span>
+      <a class="booking-v rv" style="--d:120ms" href="https://instagram.com/bustarow" target="_blank" rel="noopener">Instagram DM <span class="arr">▸</span> @bustarow</a>
+    </div>
+  </div>
+</section>
+
+<script>
+const JS = document.documentElement.classList.contains('js');
+
+/* cover: split the role line into letters for the opening sequence */
+(function(){
+  const el = document.getElementById('cover-role'), t = el.textContent;
+  el.setAttribute('aria-label', t);
+  el.innerHTML = [...t].map((c,i)=>'<span aria-hidden="true" style="--i:'+i+'">'+c+'</span>').join('');
+})();
+
+/* content */
+const HEADS = ["ILLENIUM","KASKADE","SAN HOLO","GORGON CITY","SLANDER","SAM FELDT","MIKE WILLIAMS","BROOKS","BASSJACKERS","DABIN","ODD MOB","SOLARDO","ELI BROWN","MATHAME","LAYTON GIORDANI","MATT SASSARI","MISS MONIQUE","MAX STYLER","CRANKDAT","LAYLA BENITEZ","HILLS"];
+document.getElementById('heads').innerHTML = HEADS.map((h,i,a)=>'<span class="n" style="white-space:nowrap">'+h+(i<a.length-1?' <span class="dot">·</span>':'')+'</span>').join(' ');
+const fests = last => ["ULTRA KOREA / EUROPE","EDC JAPAN","ZoukOut SINGAPORE","Privilege IBIZA","Anime Expo LA",last]
+  .map((f,i,a)=>'<span style="white-space:nowrap">'+f+(i<a.length-1?' <span class="dot">•</span>':'')+'</span>').join(' ');
+
+const T = {
+en:{
+  role:"DJ / PRODUCER",
+  fests:fests("Yokohama Port Festival (20,000)"),
+  bio:`<p>Starting out as a club DJ in 2008, BUSTA-ROW has performed across <strong>18 countries</strong>, captivating crowds with an <strong>"ALL GENRE"</strong> style that moves freely between Hip Hop, R&amp;B, Pop, Latin, EDM, House and Techno — old and new alike.</p>
+<p>In 2015, at just 25, he was appointed <strong>Sound Producer</strong> of one of Japan's largest nightclub chains. That same year he was crowned <strong>Japan Champion</strong> at a global EDM DJ battle held with Miller (USA), representing Japan at the world final at MARQUEE, Las Vegas.</p>
+<p>He has since appeared at <strong>ULTRA KOREA / ULTRA EUROPE</strong>, EDC JAPAN, ZoukOut (Singapore) and Anime Expo (LA), and was invited to <strong>Privilege</strong> — the former Guinness World Record-holding club in Ibiza. He has also opened for <strong>DIMITRI VEGAS &amp; LIKE MIKE</strong>, former DJ Mag Top 100 No.1.</p>
+<p>In recent years he has expanded into production, releasing original tracks with international artists and with <strong>9for</strong> — champion of Japan's High-School Rap Championship — on Beatport, Spotify and beyond, while producing a wide range of artists as the unit <strong>"SIB"</strong>.</p>
+<p>In 2023 he became a radio personality on TBS Radio's <strong>CITY CHILL CLUB</strong>. In 2024 he was named Tour DJ for US rapper <strong>Ayo &amp; Teo</strong>, and in June performed on the <strong>main stage before a crowd of 20,000</strong> at the Yokohama Port Festival — the same day he launched <strong>BEAT SPACE</strong>, a platform connecting track-makers and artists. Today he hosts the weekly radio show <strong>BEAT SPACE STATION</strong> (fmGIG TOKYO, Shibuya) and plays <strong>Zouk Tokyo</strong> on weekends, sharing the stage with global headliners.</p>`,
+  timeline:`<li><span class="tl-y">2008</span><span class="tl-t">Began his career as a <strong>club DJ</strong></span></li>
+<li><span class="tl-y">2015</span><span class="tl-t"><strong>Sound Producer</strong>, one of Japan's largest nightclub chains ／ <strong>Japan Champion</strong>, Miller global EDM battle → World Final, MARQUEE Las Vegas</span></li>
+<li><span class="tl-y">2016</span><span class="tl-t"><strong>ULTRA KOREA</strong> · SPECTRUM ／ invited to <strong>Privilege</strong>, Ibiza (Guinness World Record) ／ debut official MIX CD</span></li>
+<li><span class="tl-y">2017</span><span class="tl-t"><strong>EDC JAPAN</strong> · ZoukOut (Singapore) · Anime Expo (LA)</span></li>
+<li><span class="tl-y">2018</span><span class="tl-t"><strong>ULTRA EUROPE</strong> · ULTRA KOREA ／ opening act for <strong>DIMITRI VEGAS &amp; LIKE MIKE</strong> ／ Pacha La Pineda (Spain)</span></li>
+<li><span class="tl-y">2019</span><span class="tl-t">Began work as a <strong>DJ-school instructor</strong>, training many DJs</span></li>
+<li><span class="tl-y">2021</span><span class="tl-t">Composer for the orchestral EDM festival <strong>ODF -The ONE-</strong></span></li>
+<li><span class="tl-y">2023</span><span class="tl-t">Radio personality, TBS Radio <strong>CITY CHILL CLUB</strong></span></li>
+<li><span class="tl-y">2024</span><span class="tl-t">Tour DJ for <strong>Ayo &amp; Teo</strong> ／ <strong>Yokohama Port Festival</strong> main stage (20,000) ／ launched <strong>BEAT SPACE</strong></span></li>
+<li><span class="tl-y">2025–26</span><span class="tl-t">Plays <strong>Zouk Tokyo</strong> on weekends; supporting / sharing the stage with global headliners — ILLENIUM, KASKADE, SAN HOLO &amp; more</span></li>`,
+  acts:`<div class="act"><div class="label">Music</div><p>Original releases with <strong>9for</strong> and international artists on Beatport / Spotify and more.</p></div>
+<div class="act"><div class="label">SIB</div><p>Producing a wide range of artists as a three-member producer unit.</p></div>
+<div class="act"><div class="label">Art</div><p>Multi-platform collaboration with street artist <strong>Aito Kitazaki</strong> ("Japanese Banksy") incl. YouTube / Spotify radio.</p></div>
+<div class="act"><div class="label">Radio</div><p>Hosts <strong>BEAT SPACE STATION</strong> every Thursday from 20:00 on fmGIG TOKYO (Shibuya); previously TBS Radio CITY CHILL CLUB.</p></div>
+<div class="act"><div class="label">Beat Space</div><p>Founder &amp; operator of a platform connecting track-makers and artists.</p></div>`
+},
+ja:{
+  role:"バスタロー ・ DJ / PRODUCER",
+  fests:fests("横浜開港祭 (20,000)"),
+  bio:`<p>2008年、クラブDJとしてキャリアを始動。以来、世界<strong>18カ国</strong>のクラブ／フェスティバルに出演し、Hip Hop・R&amp;B・Pops・Latin・EDM・House・Techno まで、ジャンルと新旧の垣根を越えて観客を沸かせる <strong>"ALL GENRE"</strong> スタイルを確立した。</p>
+<p>2015年、弱冠25歳で日本最大級のナイトクラブチェーンの <strong>Sound Producer</strong> に就任。同年、米Millerとのパートナーシップによる世界規模のEDM DJバトルで <strong>Japan Champion</strong> に輝き、日本代表として Las Vegas・MARQUEE の世界大会に出場した。</p>
+<p>その後 <strong>ULTRA KOREA / ULTRA EUROPE</strong> をはじめ、EDC JAPAN、ZoukOut（Singapore）、Anime Expo（LA）など世界各地のフェスに登場。ギネス世界記録に認定されたイビサの巨大クラブ <strong>Privilege</strong> や、DJ MAG TOP100で1位の <strong>DIMITRI VEGAS &amp; LIKE MIKE</strong> のオープニングアクトにも抜擢された。</p>
+<p>近年は制作にも軸足を広げ、海外アーティストや高校生RAP選手権王者・<strong>9for</strong> との楽曲を Beatport / Spotify 等で配信。プロデューサーユニット <strong>"SIB"</strong> としても多彩なアーティストを手がける。</p>
+<p>2023年、TBSラジオ『<strong>CITY CHILL CLUB</strong>』パーソナリティに就任。2024年、USラッパー <strong>AYO &amp; TEO</strong> の Tour DJ に抜擢され、同年6月には<strong>横浜開港祭の2万人メインステージ</strong>に登場。同日、トラックメイカーとアーティストをつなぐプラットフォーム『<strong>BEAT SPACE</strong>』を始動させた。現在は毎週木曜のラジオ『<strong>BEAT SPACE STATION</strong>』（渋谷 fmGIG TOKYO）に加え、週末は <strong>Zouk Tokyo</strong> でプレイし、海外アーティストとの共演を重ねている。</p>`,
+  timeline:`<li><span class="tl-y">2008</span><span class="tl-t"><strong>クラブDJ</strong>としてキャリア始動</span></li>
+<li><span class="tl-y">2015</span><span class="tl-t">日本最大級ナイトクラブチェーンの <strong>Sound Producer</strong> 就任 ／ Miller世界EDM DJバトル <strong>Japan Champion</strong> → Las Vegas・MARQUEE 世界大会</span></li>
+<li><span class="tl-y">2016</span><span class="tl-t"><strong>ULTRA KOREA</strong>・SPECTRUM 出演 ／ イビサ <strong>Privilege</strong>（ギネス世界記録）に招聘 ／ 初のオフィシャル MIX CD</span></li>
+<li><span class="tl-y">2017</span><span class="tl-t"><strong>EDC JAPAN</strong> ・ ZoukOut（Singapore） ・ Anime Expo（LA）</span></li>
+<li><span class="tl-y">2018</span><span class="tl-t"><strong>ULTRA EUROPE</strong>・ULTRA KOREA ／ <strong>DIMITRI VEGAS &amp; LIKE MIKE</strong> オープニングアクト ／ Pacha La Pineda（Spain）</span></li>
+<li><span class="tl-y">2019</span><span class="tl-t"><strong>DJスクール講師</strong>として始動、数々のDJを輩出</span></li>
+<li><span class="tl-y">2021</span><span class="tl-t">オーケストラEDMフェス『<strong>ODF -The ONE-</strong>』構成作家</span></li>
+<li><span class="tl-y">2023</span><span class="tl-t">TBSラジオ『<strong>CITY CHILL CLUB</strong>』パーソナリティ就任</span></li>
+<li><span class="tl-y">2024</span><span class="tl-t">USラッパー <strong>AYO &amp; TEO</strong> Tour DJ ／ <strong>横浜開港祭 2万人</strong> メインステージ ／ 『<strong>BEAT SPACE</strong>』始動</span></li>
+<li><span class="tl-y">2025–26</span><span class="tl-t">週末は <strong>Zouk Tokyo</strong> に出演。ILLENIUM・KASKADE・SAN HOLO ほか海外ヘッドライナーのサポート／共演</span></li>`,
+  acts:`<div class="act"><div class="label">Music</div><p><strong>9for</strong> や海外アーティストとの楽曲を Beatport / Spotify 等で配信。</p></div>
+<div class="act"><div class="label">SIB</div><p>3人組プロデューサーユニットとして多彩なアーティストをプロデュース。</p></div>
+<div class="act"><div class="label">Art</div><p>ストリートアーティスト <strong>Aito Kitazaki</strong>（Japanese Banksy）と YouTube / Spotify のRadio配信などマルチにColab。</p></div>
+<div class="act"><div class="label">Radio</div><p>毎週木曜 20:00〜 渋谷 fmGIG TOKYO で『<strong>BEAT SPACE STATION</strong>』のパーソナリティ。TBSラジオ『CITY CHILL CLUB』も担当。</p></div>
+<div class="act"><div class="label">Beat Space</div><p>トラックメイカーとアーティストをつなぐプラットフォームを始動・運営。</p></div>`
+}};
+
+/* staggered children: each direct child of [data-stagger] reveals in turn */
+function decorate(){
+  document.querySelectorAll('[data-stagger]').forEach(c=>{
+    const step = +c.dataset.stagger;
+    [...c.children].forEach((el,i)=>{ el.classList.add('rv'); el.style.setProperty('--d',(i*step)+'ms'); if(c.dataset.seen) el.classList.add('in'); });
+  });
+}
+
+let current = null;
+function apply(lang, animate){
+  if(lang === current) return;
+  const run = () => {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => { const v = T[lang][el.dataset.i18n]; if(v !== undefined) el.innerHTML = v; });
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    decorate();
+    current = lang;
+    try{ localStorage.setItem('br-lang', lang); }catch(e){}
+  };
+  if(animate && JS){
+    document.body.classList.add('swapping');
+    setTimeout(() => { run(); document.body.classList.remove('swapping'); }, 180);
+  } else run();
+}
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => apply(b.dataset.lang, true)));
+let start = (navigator.language||'').toLowerCase().startsWith('ja') ? 'ja' : 'en';
+try{ const s = localStorage.getItem('br-lang'); if(s === 'en' || s === 'ja') start = s; }catch(e){}
+apply(start, false);
+
+/* reveal on scroll */
+if(JS){
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if(!en.isIntersecting) return;
+    const el = en.target;
+    if(el.hasAttribute('data-stagger')){ el.dataset.seen = '1'; [...el.children].forEach(c => c.classList.add('in')); }
+    else el.classList.add('in');
+    io.unobserve(el);
+  }), {threshold:.05});
+  document.querySelectorAll('[data-stagger]').forEach(el => io.observe(el));
+  document.querySelectorAll('.rv').forEach(el => { if(!el.parentElement.hasAttribute('data-stagger')) io.observe(el); });
+}
+
+/* menu: active section */
+const navLinks = [...document.querySelectorAll('#nav-links a')];
+if('IntersectionObserver' in window){
+  const so = new IntersectionObserver(es => es.forEach(en => {
+    if(en.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#'+en.target.id));
+  }), {rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('section[id]').forEach(s => so.observe(s));
+}
+
+/* scroll-linked: menu background, progress line, cover fade, timeline line */
+const nav = document.getElementById('nav'), prog = document.getElementById('progress'), cover = document.getElementById('top'),
+      coverIn = document.getElementById('cover-inner'), tlWrap = document.getElementById('tl-wrap'), tlProg = document.getElementById('tl-prog');
+let ticking = false;
+function onScroll(){
+  ticking = false;
+  const y = scrollY, vh = innerHeight, max = document.documentElement.scrollHeight - vh;
+  nav.classList.toggle('solid', y > cover.offsetHeight - 80);
+  prog.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y/max) : 0) + ')';
+  if(JS){
+    const k = Math.min(1, y / (cover.offsetHeight*0.8));
+    coverIn.style.transform = 'translateY(' + (y*0.22) + 'px)';
+    coverIn.style.opacity = String(1 - k);
+  }
+}
+addEventListener('scroll', () => { if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+addEventListener('resize', onScroll);
+onScroll();
+
+/* cover: slow out-of-focus lights, echoing the night bokeh in the portrait */
+(function(){
+  const c = document.getElementById('bokeh'); if(!JS || !c) return;
+  const ctx = c.getContext('2d');
+  let W = 0, H = 0, dots = [], visible = true;
+  const rnd = (a,b) => a + Math.random()*(b-a);
+  function size(){
+    const d = Math.min(devicePixelRatio||1, 1.5);
+    W = c.clientWidth; H = c.clientHeight; c.width = W*d; c.height = H*d; ctx.setTransform(d,0,0,d,0,0);
+    const n = W < 700 ? 9 : 16;
+    dots = Array.from({length:n}, () => ({x:rnd(0,W), y:rnd(0,H), r:rnd(18,70)*(W<700?.6:1), a:rnd(.025,.085), vx:rnd(-.06,.06), vy:rnd(-.12,-.03), ph:rnd(0,6.28), warm:Math.random()<.3}));
+  }
+  function frame(t){
+    if(visible){
+      ctx.clearRect(0,0,W,H);
+      for(const p of dots){
+        p.x += p.vx; p.y += p.vy;
+        if(p.y < -p.r) { p.y = H + p.r; p.x = rnd(0,W); }
+        if(p.x < -p.r) p.x = W + p.r; if(p.x > W + p.r) p.x = -p.r;
+        const a = p.a * (0.65 + 0.35*Math.sin(t/1800 + p.ph));
+        const g = ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);
+        const col = p.warm ? '255,236,214' : '160,205,240';
+        g.addColorStop(0,'rgba('+col+','+a+')'); g.addColorStop(.7,'rgba('+col+','+(a*.8)+')'); g.addColorStop(1,'rgba('+col+',0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.2832); ctx.fill();
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  size(); addEventListener('resize', size);
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(c);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
